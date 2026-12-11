@@ -1,7 +1,9 @@
 {
   "generator-fabric-26.4": {
-    "latest": "2026.3-1.0.5.840-beta",
+    "latest": "2026.3-1.0.5.843-beta",
     "changes": [
+      "2026.3-1.0.5.843-beta",
+      "GUI button, slider and slot procedures now run at the menu's block position instead of the player position, so block inventories are consumed and results are produced",
       "2026.3-1.0.5.840-beta",
       "GUI button procedures now push the changed container and block entity back to the open GUI, so consumed items disappear and results show up",
       "2026.3-1.0.5.839-beta",

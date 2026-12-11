@@ -49,6 +49,13 @@ public record ${name}SliderMessage(int sliderID, int x, int y, int z, double val
 	public static void handleSliderAction(Player entity, int sliderID, int x, int y, int z, double value) {
 		Level world = entity.level();
 
+		<#-- the client menu only knows the player position, so take the block position from the bound server menu -->
+		if (entity.containerMenu instanceof ${package}.world.inventory.${name}Menu serverMenu && (serverMenu.x != 0 || serverMenu.y != 0 || serverMenu.z != 0)) {
+			x = serverMenu.x;
+			y = serverMenu.y;
+			z = serverMenu.z;
+		}
+
 		// security measure to prevent arbitrary chunk generation
 		if (!world.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z)))
 			return;

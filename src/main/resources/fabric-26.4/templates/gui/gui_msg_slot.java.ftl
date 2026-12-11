@@ -50,6 +50,13 @@ public record ${name}SlotMessage(int slotID, int x, int y, int z, int changeType
 	public static void handleSlotAction(Player entity, int slot, int changeType, int meta, int x, int y, int z) {
 		Level world = entity.level();
 
+		<#-- the client menu only knows the player position, so take the block position from the bound server menu -->
+		if (entity.containerMenu instanceof ${package}.world.inventory.${name}Menu serverMenu && (serverMenu.x != 0 || serverMenu.y != 0 || serverMenu.z != 0)) {
+			x = serverMenu.x;
+			y = serverMenu.y;
+			z = serverMenu.z;
+		}
+
 		// security measure to prevent arbitrary chunk generation
 		if (!world.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z)))
 			return;

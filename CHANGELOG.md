@@ -1,5 +1,16 @@
 # Changelogs
 
+## 2026.3-1.0.5.843-beta
+
+### Fixes
+
+Fixed 1 bug(s).
+
+- GUI button, slider and slot handlers now use the block position stored in the server side menu instead
+  of the coordinates sent by the client. The client menu only knows the player position, so procedures
+  used to run at the player's feet: the sound played, but the block inventory was never touched and no
+  item was consumed or produced.
+
 ## 2026.3-1.0.5.840-beta
 
 ### Fixes
