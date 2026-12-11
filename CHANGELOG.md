@@ -1,5 +1,16 @@
 # Changelogs
 
+## 2026.3-1.0.5.840-beta
+
+### Fixes
+
+Fixed 1 bug(s).
+
+- GUI button procedures ran on the server, but the redrawn container never reached the client: the
+  clicked GUI kept showing the items that had already been consumed and no result appeared. The
+  generated `handleButtonAction` now re-broadcasts the menu and forces a block update of the bound
+  block entity after the procedure runs.
+
 ## 2026.3-1.0.5.839-beta
 
 ### Fixes

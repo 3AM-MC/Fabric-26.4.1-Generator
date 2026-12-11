@@ -1,7 +1,9 @@
 {
   "generator-fabric-26.4": {
-    "latest": "2026.3-1.0.5.839-beta",
+    "latest": "2026.3-1.0.5.840-beta",
     "changes": [
+      "2026.3-1.0.5.840-beta",
+      "GUI button procedures now push the changed container and block entity back to the open GUI, so consumed items disappear and results show up",
       "2026.3-1.0.5.839-beta",
       "Right-click triggers execute on the server only, so materials are consumed and results appear",
       "Generated <mod>NbtData helper is written and registered again, fixing cannot find symbol errors",

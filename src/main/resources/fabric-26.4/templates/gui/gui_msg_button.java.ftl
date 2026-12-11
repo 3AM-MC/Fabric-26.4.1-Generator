@@ -69,6 +69,15 @@ public record ${name}ButtonMessage(int buttonID, int x, int y, int z) implements
 			</#if>
 			<#assign btid +=1>
 		</#list>
+
+		<#-- the button procedure usually mutates the bound container or the block NBT on the server only,
+		     so push the resulting state back to the open GUI, otherwise the client keeps showing stale slots -->
+		if (entity.containerMenu instanceof ${package}.world.inventory.${name}Menu menu) {
+			menu.broadcastChanges();
+			BlockPos buttonPos = BlockPos.containing(x, y, z);
+			if (world.getBlockEntity(buttonPos) instanceof BlockEntity buttonBlockEntity)
+				world.sendBlockUpdated(buttonPos, buttonBlockEntity.getBlockState(), buttonBlockEntity.getBlockState(), 3);
+		}
 	}
 }
 <#-- @formatter:on -->
