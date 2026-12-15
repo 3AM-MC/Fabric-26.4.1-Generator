@@ -1,5 +1,15 @@
 # Changelogs
 
+## 2026.3-1.0.6.856-beta
+
+### Fixes
+
+Fixed 3 bug(s).
+
+- Wood types used by signs, hanging signs and wood blocks now build with Minecraft 26.4, falling back to the default wooden block set behavior.
+- Custom HUD overlays now compile with the Minecraft 26.4 HUD element API, and entity model previews use the new portrait widget.
+- Custom dimension skyboxes now create render passes with the Minecraft 26.4 render-pass API and render before the main pass.
+
 ## 2026.3-1.0.5.847-beta
 
 ### Fixes

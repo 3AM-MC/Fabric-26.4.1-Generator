@@ -53,7 +53,7 @@ public class ${JavaModName}SkyboxRenderer {
 	}
 
 	public static void renderSky() {
-		LevelRenderEvents.START_MAIN.register(context -> {
+		LevelRenderEvents.BEFORE_RENDER_PASS.register(context -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null) return;
             PoseStack poseStack = new PoseStack();
@@ -96,15 +96,15 @@ public class ${JavaModName}SkyboxRenderer {
 		GpuTextureView color = mc.gameRenderer.mainRenderTarget().getColorTextureView();
 		GpuTextureView depth = mc.gameRenderer.mainRenderTarget().getDepthTextureView();
 		GpuBuffer indexBuffer = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).getBuffer(6);
-		AbstractTexture texture = mc.getTextureManager().getTexture(textureId);
+		TextureHandle texture = mc.getTextureManager().getTexture(textureId);
 
 		try (RenderPass renderPass = RenderSystem.getDevice()
 				.createCommandEncoder()
-				.createRenderPass(() -> "${modid} Sun", color, Optional.empty(), depth, OptionalDouble.empty())) {
+				.createRenderPass(() -> "${modid} Sun", RenderPassLayouts.COLOR_DEPTH, color, Optional.empty(), depth, OptionalDouble.empty())) {
 			renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.CELESTIAL)), renderPass.activeSubpass()));
 			RenderSystem.bindDefaultUniforms(renderPass);
 			renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-			renderPass.setUniform("Sampler0", texture.getTextureView(), texture.getSampler());
+			renderPass.setUniform("Sampler0", texture.textureView(), texture.sampler());
 			renderPass.setVertexBuffer(0, sunBuffer.slice());
 			renderPass.setIndexBuffer(indexBuffer, RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).type());
 			renderPass.drawIndexed(6, 1, 0, 0, 0);
@@ -136,17 +136,17 @@ public class ${JavaModName}SkyboxRenderer {
 		GpuTextureView color = mc.gameRenderer.mainRenderTarget().getColorTextureView();
 		GpuTextureView depth = mc.gameRenderer.mainRenderTarget().getDepthTextureView();
 		GpuBuffer indexBuffer = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).getBuffer(6);
-		AbstractTexture texture = mc.getTextureManager().getTexture(textureId);
+		TextureHandle texture = mc.getTextureManager().getTexture(textureId);
 
 		int baseVertex = state.moonPhase.index() * 4;
 
 		try (RenderPass renderPass = RenderSystem.getDevice()
 				.createCommandEncoder()
-				.createRenderPass(() -> "${modid} Moon", color, Optional.empty(), depth, OptionalDouble.empty())) {
+				.createRenderPass(() -> "${modid} Moon", RenderPassLayouts.COLOR_DEPTH, color, Optional.empty(), depth, OptionalDouble.empty())) {
 			renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.CELESTIAL)), renderPass.activeSubpass()));
 			RenderSystem.bindDefaultUniforms(renderPass);
 			renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-			renderPass.setUniform("Sampler0", texture.getTextureView(), texture.getSampler());
+			renderPass.setUniform("Sampler0", texture.textureView(), texture.sampler());
 			renderPass.setVertexBuffer(0, moonBuffer.slice());
 			renderPass.setIndexBuffer(indexBuffer, RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).type());
 			renderPass.drawIndexed(6, 1, 0, baseVertex, 0);
@@ -171,15 +171,15 @@ public class ${JavaModName}SkyboxRenderer {
 		GpuTextureView color = mc.gameRenderer.mainRenderTarget().getColorTextureView();
 		GpuTextureView depth = mc.gameRenderer.mainRenderTarget().getDepthTextureView();
 		GpuBuffer indexBuffer = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).getBuffer(36);
-		AbstractTexture texture = mc.getTextureManager().getTexture(textureId);
+		TextureHandle texture = mc.getTextureManager().getTexture(textureId);
 
 		try (RenderPass renderPass = RenderSystem.getDevice()
 				.createCommandEncoder()
-				.createRenderPass(() -> "${modid} Skybox", color, Optional.empty(), depth, OptionalDouble.empty())) {
+				.createRenderPass(() -> "${modid} Skybox", RenderPassLayouts.COLOR_DEPTH, color, Optional.empty(), depth, OptionalDouble.empty())) {
 			renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.END_SKY)), renderPass.activeSubpass()));
 			RenderSystem.bindDefaultUniforms(renderPass);
 			renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-			renderPass.setUniform("Sampler0", texture.getTextureView(), texture.getSampler());
+			renderPass.setUniform("Sampler0", texture.textureView(), texture.sampler());
 			renderPass.setVertexBuffer(0, skyboxBuffer.slice());
 			renderPass.setIndexBuffer(indexBuffer, RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).type());
 			renderPass.drawIndexed(36, 1, 0, 0, 0);

@@ -35,7 +35,7 @@ package ${package}.client.screens;
 		private static final Identifier SPRITE_${component?index} = Identifier.parse("${modid}:textures/screens/${component.sprite}");
 	</#list>
 
-	public static void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+	public static void extractRenderState(GuiGraphicsExtractor guiGraphics) {
 			int w = guiGraphics.guiWidth();
 			int h = guiGraphics.guiHeight();
 
@@ -99,10 +99,9 @@ package ${package}.client.screens;
 					<#if hasProcedure(component.displayCondition)>
 						if (<@procedureOBJToConditionCode component.displayCondition/>)
 					</#if>
-					InventoryScreen.extractEntityInInventoryFollowsMouse(guiGraphics,
+					EntityPortraitWidget.extractEntityInInventoryFollowsMouse(guiGraphics,
 						${posX} - halfWidth, ${posY} - halfHeight, ${posX} + halfWidth, ${posY} + halfHeight,
-						${component.scale}, -livingEntity.getBbHeight() / (2.0f * livingEntity.getScale()),
-						${component.rotationX / 20.0}f, 0, livingEntity);
+						${component.scale}, -livingEntity.getBbHeight() / (2.0f * livingEntity.getScale()), livingEntity);
 				}
 			</#list>
 		}

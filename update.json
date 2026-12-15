@@ -1,7 +1,11 @@
 {
   "generator-fabric-26.4": {
-    "latest": "2026.3-1.0.5.847-beta",
+    "latest": "2026.3-1.0.6.856-beta",
     "changes": [
+      "2026.3-1.0.6.856-beta",
+      "Wood types used by signs, hanging signs and wood blocks now build with Minecraft 26.4",
+      "Custom HUD overlays now compile with the Minecraft 26.4 HUD element API",
+      "Custom dimension skyboxes now generate render passes with the Minecraft 26.4 API",
       "2026.3-1.0.5.847-beta",
       "GUI button, slider and slot procedures now run at the menu's block position instead of the player position, so block inventories are consumed and results are produced",
       "2026.3-1.0.5.840-beta",

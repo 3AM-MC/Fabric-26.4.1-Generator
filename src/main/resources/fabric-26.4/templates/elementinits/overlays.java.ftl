@@ -27,7 +27,7 @@ package ${package}.init;
 
 	public static void clientLoad() {
 		<#list overlays as overlay>
-			register(<#if overlay.overlayTarget != "VanillaHudElements.MISC_OVERLAYS" && overlay.overlayTarget?starts_with("VanillaHudElements")>${overlay.overlayTarget},</#if>"${overlay.getModElement().getRegistryName()}", ${overlay.getModElement().getName()}Overlay::render);
+			register(<#if overlay.overlayTarget != "VanillaHudElements.MISC_OVERLAYS" && overlay.overlayTarget?starts_with("VanillaHudElements")>${overlay.overlayTarget},</#if>"${overlay.getModElement().getRegistryName()}", ${overlay.getModElement().getName()}Overlay::extractRenderState);
 		</#list>
 	}
 
