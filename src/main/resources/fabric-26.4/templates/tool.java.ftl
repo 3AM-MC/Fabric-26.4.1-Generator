@@ -80,7 +80,7 @@ public class ${name}Item extends <#if data.toolType == "Shears" || data.toolType
 				Optional.of(SoundEvents.SHIELD_BREAK)
 			))
 			<#elseif data.toolType == "Shears">
-			.component(DataComponents.TOOL, ShearsItem.createToolProperties())
+			.delayedComponent(DataComponents.TOOL, ShearsItem::createToolProperties)
 				<#if data.repairItems?has_content>
 				.repairable(TagKey.create(Registries.ITEM, Identifier.parse("${modid}:${registryname}_repair_items")))
 				</#if>

@@ -1,1 +1,1 @@
-(DoubleArgumentType.getDouble(arguments, "${field$param}"))
+(DoubleArgument.getDouble(arguments, "${field$param}"))

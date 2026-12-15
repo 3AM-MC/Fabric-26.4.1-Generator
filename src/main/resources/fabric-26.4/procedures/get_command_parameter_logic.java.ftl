@@ -1,1 +1,1 @@
-(BoolArgumentType.getBool(arguments, "${field$param}"))
+(BooleanArgument.getBool(arguments, "${field$param}"))

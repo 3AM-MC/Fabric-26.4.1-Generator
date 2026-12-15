@@ -1,5 +1,5 @@
 <#include "procedures.java.ftl">
-.then(Commands.argument("arguments", StringArgumentType.greedyString()).executes(arguments -> {
+.then(Commands.argument("arguments", StringArgument.greedyString()).executes(arguments -> {
     Level world = arguments.getSource().getLevel();
 
     double x = arguments.getSource().getPosition().x();
