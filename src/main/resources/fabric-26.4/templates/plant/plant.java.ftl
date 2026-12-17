@@ -67,7 +67,7 @@ public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if int
 	public ${name}Block(BlockBehaviour.Properties properties) {
 		super(
 		<#if data.plantType == "normal">
-		${data.suspiciousStewEffect!"MobEffects.SATURATION"}, ${data.suspiciousStewDuration},
+		${data.suspiciousStewEffect!"MobEffects.SATURATION"}, (${data.suspiciousStewDuration?c} / 20.0f),
 		<#elseif data.plantType == "sapling">
 		TREE_GROWER,
 		</#if>
@@ -189,8 +189,8 @@ public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if int
 	</#if>
 
 	<#if data.xpAmountMax != 0>
-	@Override protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience) {
-		super.spawnAfterBreak(state, level, pos, tool, dropExperience);
+	@Override protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience, Entity entity) {
+		super.spawnAfterBreak(state, level, pos, tool, dropExperience, entity);
 		if (dropExperience)
 		    this.tryDropExperience(level, pos, tool, <#if data.xpAmountMin == data.xpAmountMax>ConstantInt.of(${data.xpAmountMin}<#else>UniformInt.of(${data.xpAmountMin}, ${data.xpAmountMax}</#if>));
 	}
@@ -433,8 +433,7 @@ public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if int
 </#macro>
 
 <#macro toTreeGrower secondaryChance megaTree="" megaTree2="" tree="" tree2="" flowerTree="" flowerTree2="">
-	new TreeGrower("${registryname}",
-		<@toWeightedList tree tree2 secondaryChance/>,
+	new TreeGrower(<@toWeightedList tree tree2 secondaryChance/>,
 		<@toWeightedList megaTree megaTree2 secondaryChance/>,
 		<@toWeightedList flowerTree flowerTree2 secondaryChance/>,
 		<#if tree?has_content>getFeatureKey("${tree}")<#elseif tree2?has_content && secondaryChance != 0>getFeatureKey("${tree2}")<#else>null</#if>);

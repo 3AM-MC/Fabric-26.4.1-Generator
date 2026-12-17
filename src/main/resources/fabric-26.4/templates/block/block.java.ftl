@@ -215,14 +215,17 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 			<#if data.blockBase == "Stairs">
 				super(Blocks.AIR.defaultBlockState(), <@blockProperties/>);
 			<#elseif data.blockBase == "Leaves">
-				super(${data.leavesParticleChance}f,
-						<#if data.leavesParticleType??>${data.leavesParticleType}, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
-						<#elseif data.tintType == "No tint">ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, ${data.getLeavesParticleColor()}), AmbientLeavesBlockSoundPlayer.noAmbientSound(),
-						</#if><@blockProperties/>);
+				<#if data.leavesParticleType?? || data.tintType == "No tint">
+				super(${data.leavesParticleChance?c}f,
+						<#if data.leavesParticleType??>${data.leavesParticleType},<#else>ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, ${data.getLeavesParticleColor()}),</#if>
+						Optional.empty(), <@blockProperties/>);
+				<#else>
+				super(${data.leavesParticleChance?c}f, <@blockProperties/>);
+				</#if>
 			<#elseif data.blockBase == "PressurePlate" || data.blockBase == "TrapDoor" || data.blockBase == "Door">
-				super(BlockSetType.${data.blockSetType}, <@blockProperties/>);
+				super(BlockSetType.<#if data.blockSetType == "OAK">DEFAULT_WOOD<#else>${data.blockSetType}</#if>, <@blockProperties/>);
 			<#elseif data.blockBase == "Button">
-				super(BlockSetType.${data.blockSetType}, <#if data.blockSetType == "OAK">30<#else>20</#if>, <@blockProperties/>);
+				super(BlockSetType.<#if data.blockSetType == "OAK">DEFAULT_WOOD<#else>${data.blockSetType}</#if>, <#if data.blockSetType == "OAK">30<#else>20</#if>, <@blockProperties/>);
 			<#elseif data.blockBase == "FenceGate">
 				super(WoodType.OAK, <@blockProperties/>);
 			<#elseif data.blockBase == "FlowerPot">
@@ -537,13 +540,6 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 	}
 	</#if>
 
-	<#if data.enchantPowerBonus gt 0>
-	@Override
-	public float getProvidedEnchantmentPower(BlockState state, BlockGetter level, BlockPos pos) {
-		return ${data.enchantPowerBonus}f;
-	}
-	</#if>
-
 	<#if data.creativePickItem?? && !data.creativePickItem.isEmpty()>
 	@Override public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData) {
 		return ${mappedMCItemToItemStackCode(data.creativePickItem, 1)};
@@ -555,8 +551,8 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 	</#if>
 
 	<#if data.xpAmountMax != 0>
-	@Override protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience) {
-		super.spawnAfterBreak(state, level, pos, tool, dropExperience);
+	@Override protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience, Entity entity) {
+		super.spawnAfterBreak(state, level, pos, tool, dropExperience, entity);
 		if (dropExperience)
 		    this.tryDropExperience(level, pos, tool, <#if data.xpAmountMin == data.xpAmountMax>ConstantInt.of(${data.xpAmountMin}<#else>UniformInt.of(${data.xpAmountMin}, ${data.xpAmountMax}</#if>));
 	}

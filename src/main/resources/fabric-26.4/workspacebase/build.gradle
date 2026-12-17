@@ -27,13 +27,6 @@ tasks.named('processResources', ProcessResources) {
             from(layout.buildDirectory.dir("resources/main/assets/${modid}/textures/entity/equipment/humanoid"))
             into(layout.buildDirectory.dir("resources/main/assets/${modid}/textures/entity/equipment/humanoid_leggings"))
         }
-        // Custom armor model textures live in textures/entities but equipment layers only resolve textures/entity/equipment/<layer>
-        copy {
-            from(layout.buildDirectory.dir("resources/main/assets/${modid}/textures/entities")) {
-                include '*.png'
-            }
-            into(layout.buildDirectory.dir("resources/main/assets/${modid}/textures/entity/equipment/humanoid"))
-        }
     }
 }
 

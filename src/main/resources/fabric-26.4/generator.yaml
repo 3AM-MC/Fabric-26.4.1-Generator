@@ -56,7 +56,7 @@ entity_textures_dir: "@MODASSETSROOT/textures/entities"
 effect_textures_dir: "@MODASSETSROOT/textures/mob_effect"
 particle_textures_dir: "@MODASSETSROOT/textures/particle"
 screen_textures_dir: "@MODASSETSROOT/textures/screens"
-armor_textures_dir: "@MODASSETSROOT/textures/entity/equipment/humanoid" # Files are copied to humanoid_leggings inside the builld.gradle file
+armor_textures_dir: "@MODASSETSROOT/textures/entity/equipment/humanoid" # Files are copied to humanoid_leggings inside the build.gradle file
 other_textures_dir: "@MODASSETSROOT/textures"
 
 # vanilla resources

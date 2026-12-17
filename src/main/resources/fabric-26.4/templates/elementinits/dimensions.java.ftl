@@ -26,6 +26,19 @@
 
 package ${package}.init;
 
+<#if dimensions?filter(e -> e.hasDimensionTriggers())?size != 0>
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+</#if>
+<#list dimensions as dimension>
+<#if dimension.enablePortal>
+import ${package}.world.teleporter.${dimension.getModElement().getName()}Teleporter;
+</#if>
+</#list>
+
 <@javacompress>
 public class ${JavaModName}Dimensions {
 

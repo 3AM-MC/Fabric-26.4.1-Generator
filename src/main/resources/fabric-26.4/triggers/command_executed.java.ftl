@@ -1,7 +1,7 @@
 <#include "procedures.java.ftl">
 public ${name}Procedure() {
-	MiscEvents.COMMAND_EXECUTE.register((results) -> {
-		Entity entity = results.getContext().getSource().getEntity();
+	MiscEvents.COMMAND_EXECUTE.register((source, command, arguments) -> {
+		Entity entity = source.getEntity();
 		if (entity != null) {
 			<#assign dependenciesCode>
 				<@procedureDependenciesCode dependencies, {
@@ -10,8 +10,8 @@ public ${name}Procedure() {
 					"z": "entity.getZ()",
 					"world": "entity.level()",
 					"entity": "entity",
-					"command": "results.getReader().getString()",
-					"arguments": "results.getContext().build(results.getReader().getString())"
+					"command": "command",
+					"arguments": "arguments"
 				}/>
 			</#assign>
 			execute(${dependenciesCode});

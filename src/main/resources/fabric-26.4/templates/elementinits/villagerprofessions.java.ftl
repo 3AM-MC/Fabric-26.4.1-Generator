@@ -55,8 +55,8 @@ public class ${JavaModName}VillagerProfessions {
 				continue;
 			}
 
-			PoiType poiType = PoiHelper.register(Identifier.fromNamespaceAndPath("${modid}", name), 1, 1, ImmutableSet.copyOf(block.getStateDefinition().getPossibleStates()));
-				entry.getValue().poiType = BuiltInRegistries.POINT_OF_INTEREST_TYPE.wrapAsHolder(poiType);
+			Holder<PoiType> poiType = PoiTypes.register(ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, Identifier.fromNamespaceAndPath("${modid}", name)), ImmutableSet.copyOf(block.getStateDefinition().getPossibleStates()), 1, 1);
+			entry.getValue().poiType = poiType;
 		}
 	}
 

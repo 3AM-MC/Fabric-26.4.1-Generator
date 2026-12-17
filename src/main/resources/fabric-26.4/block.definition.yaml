@@ -614,14 +614,6 @@ list_templates:
 #        writer: json
 #        name: "@MODASSETSROOT/models/block/@registryname_@itemindex.json"
 
-fragments:
-  - type: accesstransformer
-    condition: "${blocks?filter(e -> e.isSign())?size != 0}"
-    content: accessible method net/minecraft/world/level/block/state/properties/WoodType register (Lnet/minecraft/world/level/block/state/properties/WoodType;)Lnet/minecraft/world/level/block/state/properties/WoodType;
-  - type: accesstransformer
-    condition: "${blocks?filter(e -> e.enchantPowerBonus gt 0)?size gt 0}"
-    content: accessible method net/minecraft/world/inventory/EnchantmentMenu getEnchantmentList (Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/world/item/ItemStack;II)Ljava/util/List;
-
 base_types:
   - block
   - type: item
@@ -668,6 +660,8 @@ tags:
   - tag: BLOCKS:minecraft:mineable/hoe
     condition: "destroyTool %= hoe"
     entryprovider: getProvidedBlocks()
+  - tag: BLOCKS:minecraft:enchantment_power_provider
+    condition: "${data.enchantPowerBonus gt 0}"
 
   - tag: BLOCKS:minecraft:needs_stone_tool
     condition:

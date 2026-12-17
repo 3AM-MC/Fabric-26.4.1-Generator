@@ -23,8 +23,6 @@
 <#include "../procedures.java.ftl">
 <#include "../triggers.java.ftl">
 
-<#assign translucentBufferUsed = false>
-
 package ${package}.client.renderer.item;
 
 import net.minecraft.client.model.Model;
@@ -55,19 +53,15 @@ import net.minecraft.client.model.Model;
 						"right_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
 						"left_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap())
 					)))
-					<#if data.helmetTranslucency>
-					<#assign translucentBufferUsed = true>
-					{
-						@Override
-						public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-							super.renderToBuffer(poseStack, getTranslucentBuffer(buffer, getArmorTexture(null, null, null, null)), packedLight, packedOverlay, color);
-						}
-					}
-					</#if>;
+					;
 				}
 				return armorModel;
 			}
 			</#if>
+
+			@Override public boolean isTranslucent(ItemStack stack, EquipmentClientInfo.LayerType type) {
+				return ${data.helmetTranslucency?c};
+			}
 
 			@Override public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier original) {
 				return armorTexture;
@@ -98,19 +92,15 @@ import net.minecraft.client.model.Model;
 						"right_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
 						"left_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap())
 					)))
-					<#if data.bodyTranslucency>
-					<#assign translucentBufferUsed = true>
-					{
-						@Override
-						public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-							super.renderToBuffer(poseStack, getTranslucentBuffer(buffer, getArmorTexture(null, null, null, null)), packedLight, packedOverlay, color);
-						}
-					}
-					</#if>;
+					;
 				}
 				return armorModel;
 			}
 			</#if>
+
+			@Override public boolean isTranslucent(ItemStack stack, EquipmentClientInfo.LayerType type) {
+				return ${data.bodyTranslucency?c};
+			}
 
 			@Override public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier original) {
 				return armorTexture;
@@ -141,19 +131,15 @@ import net.minecraft.client.model.Model;
 						"right_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
 						"left_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap())
 					)))
-					<#if data.leggingsTranslucency>
-					<#assign translucentBufferUsed = true>
-					{
-						@Override
-						public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-							super.renderToBuffer(poseStack, getTranslucentBuffer(buffer, getArmorTexture(null, null, null, null)), packedLight, packedOverlay, color);
-						}
-					}
-					</#if>;
+					;
 				}
 				return armorModel;
 			}
 			</#if>
+
+			@Override public boolean isTranslucent(ItemStack stack, EquipmentClientInfo.LayerType type) {
+				return ${data.leggingsTranslucency?c};
+			}
 
 			@Override public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier original) {
 				return armorTexture;
@@ -184,19 +170,15 @@ import net.minecraft.client.model.Model;
 						"right_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
 						"left_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap())
 					)))
-					<#if data.bootsTranslucency>
-					<#assign translucentBufferUsed = true>
-					{
-						@Override
-						public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-							super.renderToBuffer(poseStack, getTranslucentBuffer(buffer, getArmorTexture(null, null, null, null)), packedLight, packedOverlay, color);
-						}
-					}
-					</#if>;
+					;
 				}
 				return armorModel;
 			}
 			</#if>
+
+			@Override public boolean isTranslucent(ItemStack stack, EquipmentClientInfo.LayerType type) {
+				return ${data.bootsTranslucency?c};
+			}
 
 			@Override public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier original) {
 				return armorTexture;
@@ -205,12 +187,5 @@ import net.minecraft.client.model.Model;
 		</#if>
 	}
 
-	<#if translucentBufferUsed>
-	private static VertexConsumer getTranslucentBuffer(VertexConsumer original, Identifier texture) {
-		if (Minecraft.getInstance().gameRenderer.featureRenderDispatcher().featureRenderers.get(ModelFeatureRenderer.TYPE) instanceof RenderTypeFeatureRenderer<?> featureRenderer && featureRenderer.currentGroup != null)
-			return featureRenderer.getVertexBuilder(RenderTypes.entityTranslucent(texture));
-		return original;
-	}
-	</#if>
 }
 <#-- @formatter:on -->

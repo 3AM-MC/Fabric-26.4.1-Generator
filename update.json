@@ -1,7 +1,13 @@
 {
   "generator-fabric-26.4": {
-    "latest": "2026.3-1.0.7.869-beta",
+    "latest": "2026.3-1.0.8.894-beta",
     "changes": [
+      "2026.3-1.0.8.894-beta",
+      "Workspaces build again with Minecraft 26.4 even when no dimensions, plants, armor, doors, or buttons are used",
+      "Leaves blocks, saplings, flower blocks, doors, trapdoors, pressure plates, and buttons compile and behave correctly with Minecraft 26.4",
+      "Custom armor models, armor textures, and translucent armor render correctly with Minecraft 26.4",
+      "Custom dimensions, dimension portals, and villager professions compile and load with Minecraft 26.4",
+      "Blocks with an enchantment power bonus and command-triggered procedures compile with Minecraft 26.4",
       "2026.3-1.0.7.869-beta",
       "Number, string and logic command parameters no longer hang the world creation loading screen in Minecraft 26.4",
       "Shear items with custom tool properties now compile in Minecraft 26.4",
@@ -34,6 +40,3 @@
     ]
   }
 }
-
-
-

@@ -38,6 +38,10 @@ package ${package}.init;
             return null;
         }
 
+        default boolean isTranslucent(ItemStack stack, EquipmentClientInfo.LayerType type) {
+            return false;
+        }
+
         default Model getGenericArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType, Model original) {
             Model replacement = getHumanoidArmorModel(itemStack, layerType, original);
             if (replacement != original) {
