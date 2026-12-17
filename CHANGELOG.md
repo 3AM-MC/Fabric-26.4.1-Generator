@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026.3-1.0.8.894-beta
+
+### Fixes
+
+Fixed 13 bug(s).
+
+- Workspaces failed to build with Minecraft 26.4 even when no dimensions, plants, armor, doors, or buttons were used.
+- Leaves blocks failed to compile with Minecraft 26.4.
+- Saplings failed to compile with Minecraft 26.4.
+- Flower blocks gave suspicious stew effects a much longer duration than configured.
+- Wooden doors, trapdoors, pressure plates, and buttons failed to compile with Minecraft 26.4.
+- Custom armor models and translucent armor textures did not render as configured in Minecraft 26.4.
+- Custom armor textures were not displayed correctly in Minecraft 26.4.
+- Custom dimensions failed to compile with Minecraft 26.4.
+- Custom dimensions failed to load in Minecraft 26.4.
+- Custom dimension portals failed to build or link to their destination in Minecraft 26.4.
+- Custom villager professions failed to compile with Minecraft 26.4.
+- Blocks with an enchantment power bonus failed to compile with Minecraft 26.4.
+- Procedures triggered by commands failed to compile with Minecraft 26.4.
+
 ## 2026.3-1.0.7.869-beta
 
 ### Fixes
