@@ -1,7 +1,9 @@
 {
   "generator-fabric-26.4.1": {
-    "latest": "2026.3-1.0.9.1679-beta",
+    "latest": "2026.3-1.0.10.1683-beta",
     "changes": [
+      "2026.3-1.0.10.1683-beta",
+      "Launching a workspace that contains armor shows a black screen with only sound",
       "2026.3-1.0.9.1679-beta",
       "Support for Minecraft 26.4.1 with Fabric API 0.169.5+26.4.1 and Fabric Loom 1.20-SNAPSHOT",
       "Workspaces failed to compile with Minecraft 26.4.1",
