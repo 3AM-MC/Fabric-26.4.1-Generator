@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.3-1.0.11.1689-beta
+
+### Fixes
+
+Fixed 1 bug(s).
+
+- Repair item tag files were missing for armor, tools, and items with an empty repair item list.
+
 ## 2026.3-1.0.10.1683-beta
 
 ### Fixes
