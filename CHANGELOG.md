@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.3-1.0.12.1693-beta
+
+### Fixes
+
+Fixed 1 bug(s).
+
+- Custom Java model armor showed the wrong texture or ignored its configured armor texture.
+
 ## 2026.3-1.0.11.1689-beta
 
 ### Fixes
