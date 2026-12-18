@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.3-1.0.10.1683-beta
+
+### Fixes
+
+Fixed 1 bug(s).
+
+- Launching a workspace that contains armor shows a black screen with only sound.
+
 ## 2026.3-1.0.9.1679-beta
 
 ### New Content
