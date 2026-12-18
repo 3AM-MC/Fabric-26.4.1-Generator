@@ -1,4 +1,4 @@
-rootProject.name = 'Fabric-Generator-MCreator-26.4'
+rootProject.name = 'Fabric-Generator-MCreator-26.4.1'
 
 if(mcreator_path != "unassigned") {
     include ":MCreator"

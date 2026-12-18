@@ -6,7 +6,7 @@
   "info": {
     "name": "Minecraft Fabric ${mcVersion} Generator",
     "version": "${pluginVersion}",
-    "description": "Fabric generator for Minecraft 26.4",
+    "description": "Fabric generator for Minecraft ${mcVersion}",
     "author": "LitQA, LinLing",
     "credits": "Special thanks to Lin Ling for her sweet help on this project. Based on the official MCreator project.",
     "updateJSONURL": "https://raw.githubusercontent.com/litQA/Fabric-26.4-Generator/refs/heads/main/update.json"

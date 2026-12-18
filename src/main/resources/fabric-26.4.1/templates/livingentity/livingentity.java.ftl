@@ -276,7 +276,7 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 		<#if data.raidCelebrationSound?has_content && data.raidCelebrationSound.getMappedValue()?has_content>
 		return BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("${data.raidCelebrationSound}"));
 		<#else>
-		return SoundEvents.EMPTY;
+		return SoundEvents.RAVAGER_CELEBRATE;
 		</#if>
 	}
 	</#if>

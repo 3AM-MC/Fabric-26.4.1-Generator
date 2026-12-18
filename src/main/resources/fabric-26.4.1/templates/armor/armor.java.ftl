@@ -43,7 +43,7 @@ public abstract class ${name}Item extends Item {
 		<#if data.equipSound?has_content && data.equipSound.getUnmappedValue()?has_content>
 		BuiltInRegistries.SOUND_EVENT.wrapAsHolder(BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("${data.equipSound}"))),
 		<#else>
-		BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY),
+		SoundEvents.ARMOR_EQUIP_GENERIC,
 		</#if>
 		${data.toughness}f,
 		${data.knockbackResistance}f,

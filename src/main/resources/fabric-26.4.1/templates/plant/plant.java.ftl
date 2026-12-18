@@ -50,7 +50,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 <#if data.isWaterloggable()>
 	<#assign interfaces += ["SimpleWaterloggedBlock"]>
 </#if>
-public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if interfaces?size gt 0>implements ${interfaces?join(",")}</#if> {
+public class ${name}Block extends net.minecraft.world.level.block.${getPlantClass(data.plantType)}Block <#if interfaces?size gt 0>implements ${interfaces?join(",")}</#if> {
 
 	<#if data.isWaterloggable()>
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;

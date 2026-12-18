@@ -1,7 +1,13 @@
 {
-  "generator-fabric-26.4": {
-    "latest": "2026.3-1.0.8.894-beta",
+  "generator-fabric-26.4.1": {
+    "latest": "2026.3-1.0.9.1679-beta",
     "changes": [
+      "2026.3-1.0.9.1679-beta",
+      "Support for Minecraft 26.4.1 with Fabric API 0.169.5+26.4.1 and Fabric Loom 1.20-SNAPSHOT",
+      "Workspaces failed to compile with Minecraft 26.4.1",
+      "Armor items with the default equip sound failed to compile with Minecraft 26.4.1",
+      "Raider mobs with the default celebration sound failed to compile with Minecraft 26.4.1",
+      "Plants and saplings whose names matched vanilla block classes failed to compile with Minecraft 26.4.1",
       "2026.3-1.0.8.894-beta",
       "Workspaces build again with Minecraft 26.4 even when no dimensions, plants, armor, doors, or buttons are used",
       "Leaves blocks, saplings, flower blocks, doors, trapdoors, pressure plates, and buttons compile and behave correctly with Minecraft 26.4",
