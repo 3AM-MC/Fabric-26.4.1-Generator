@@ -96,6 +96,9 @@ tags:
     condition: isPiglinCurrency
   - tag: ITEMS:@modid:@registryname_repair_items
     entryprovider: getRepairItemsAsStringList()
+  # Keep the repair tag file generated even when the repair item list is empty.
+  - tag: ITEMS:@modid:@registryname_repair_items
+    noentry: true
   - tag: BANNER_PATTERNS:@modid:pattern_item/@registryname
     entryprovider: providedBannerPatterns
 
