@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.3-1.0.9.1679-beta
+
+### New Content
+
+- Support for Minecraft 26.4.1 with Fabric API 0.169.5+26.4.1 and Fabric Loom 1.20-SNAPSHOT.
+
+### Fixes
+
+Fixed 4 bug(s).
+
+- Generated workspaces failed to compile with Minecraft 26.4.1.
+- Armor items with the default equip sound failed to compile with Minecraft 26.4.1.
+- Raider mobs with the default celebration sound failed to compile with Minecraft 26.4.1.
+- Plants and saplings whose names matched vanilla block classes failed to compile with Minecraft 26.4.1.
+
 ## 2026.3-1.0.8.894-beta
 
 ### Fixes
