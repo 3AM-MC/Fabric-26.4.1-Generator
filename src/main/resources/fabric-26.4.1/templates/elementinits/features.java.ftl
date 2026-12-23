@@ -3,73 +3,86 @@
  # Copyright (C) 2012-2020, Pylo
  # Copyright (C) 2020-2025, Pylo, opensource contributors
  # Copyright (C) 2020-2026, Goldorion, opensource contributors
- #
- # Fabric-Generator-MCreator is free software: you can redistribute it and/or modify
- # it under the terms of the GNU General Public License as published by
- # the Free Software Foundation, either version 3 of the License, or
- # (at your option) any later version.
- #
- # Fabric-Generator-MCreator is distributed in the hope that it will be useful,
- # but WITHOUT ANY WARRANTY; without even the implied warranty of
- # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- # GNU General Public License for more details.
- #
- # You should have received a copy of the GNU General Public License
- # along with Fabric-Generator-MCreator. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <#-- @formatter:off -->
-
 /*
  *	MCreator note: This file will be REGENERATED on each build.
  */
 
-<#assign hasStructureFeatureClass = types.features?filter(e -> e.getModElement().getMetadata("has_nbt_structure")??)?size != 0>
-
-<#macro biomeSelector restrictionBiomes>
-	<#assign selectorMethod = "includeByKey">
-	<#assign resourceKey = "ResourceKey">
-	<#if restrictionBiomes?has_content>
-		<#list w.filterBrokenReferences(restrictionBiomes) as restrictionBiome>
+<#macro makeBiomeSelector biomesList>
+	<#local selectorMethod = "includeByKey">
+	<#local resourceKey = "ResourceKey">
+	<#local filteredBiomes = w.filterBrokenReferences(biomesList)>
+	<#if filteredBiomes?has_content>
+		<#list filteredBiomes as restrictionBiome>
 			<#if restrictionBiome?contains("#")>
-				<#assign selectorMethod = "tag">
-				<#assign resourceKey = "TagKey">
+				<#local selectorMethod = "tag">
+				<#local resourceKey = "TagKey">
 				<#break>
 			</#if>
 		</#list>
 		BiomeSelectors.${selectorMethod}(
-		<#list w.filterBrokenReferences(restrictionBiomes) as restrictionBiome>
-			${resourceKey}.create(Registries.BIOME, Identifier.parse("${restrictionBiome?replace("#", "")}"))<#sep>,
-		</#list>
+			<#list filteredBiomes as restrictionBiome>
+				${resourceKey}.create(Registries.BIOME, Identifier.parse("${restrictionBiome?replace("#", "")}"))<#sep>,
+			</#list>
 		)
 	<#else>
 		BiomeSelectors.all()
 	</#if>
 </#macro>
 
+<#assign hasStructureFeatureClass = w.getElementsOfType("feature")?filter(e -> e.getMetadata("has_nbt_structure")??)?size != 0>
+
 package ${package}.init;
 
+<@javacompress>
 public class ${JavaModName}Features {
 
 	public static void load() {
-        <#list features as feature>
-            <#if feature.getModElement().getTypeString() == "feature">
-                <#if feature.hasGenerationConditions()>
-			registerType("${feature.getModElement().getRegistryName()}", ${feature.getModElement().getName()}Feature.CODEC);
-                </#if>
-                <#if feature.hasPlacedFeature()>
-			addToBiomes("${feature.getModElement().getRegistryName()}", <@biomeSelector feature.restrictionBiomes/>, GenerationStep.Decoration.${generator.map(feature.generationStep, "generationsteps")?upper_case});
-                </#if>
-            <#elseif feature.getModElement().getTypeString() == "block">
-			addToBiomes("${feature.getModElement().getRegistryName()}", ${feature.getModElement().getName()}Block.GENERATE_BIOMES, GenerationStep.Decoration.UNDERGROUND_ORES);
-            <#elseif feature.getModElement().getTypeString() == "plant">
-			addToBiomes("${feature.getModElement().getRegistryName()}", ${feature.getModElement().getName()}Block.GENERATE_BIOMES, GenerationStep.Decoration.VEGETAL_DECORATION);
-            </#if>
-        </#list>
+		<#-- 1. Alle Feature-Elemente (inklusive NBT-Strukturen) -->
+		<#list w.getElementsOfType("feature") as featureElement>
+			<#assign feature = featureElement.getGeneratableElement()>
+			<#if feature.hasGenerationConditions()>
+				registerType("${featureElement.getRegistryName()}", ${featureElement.getName()}Feature.CODEC);
+			</#if>
+			<#if feature.hasPlacedFeature() || featureElement.getMetadata("has_nbt_structure")??>
+				addToBiomes(
+					"${featureElement.getRegistryName()}",
+					<@makeBiomeSelector feature.restrictionBiomes/>,
+					GenerationStep.Decoration.${generator.map(feature.generationStep, "generationsteps")?upper_case}
+				);
+			</#if>
+		</#list>
 
+		<#-- 2. Custom StructureFeature für .nbt-Strukturen -->
 		<#if hasStructureFeatureClass>
 			registerType("structure_feature", StructureFeature.CODEC);
 		</#if>
+
+		<#-- 3. Alle Erz-Blöcke mit Weltgenerierung -->
+		<#list w.getElementsOfType("block") as blockElement>
+			<#assign block = blockElement.getGeneratableElement()>
+			<#if (block.generateFeature!false) || (block.hasGenerationConditions?? && block.hasGenerationConditions())>
+				addToBiomes(
+					"${blockElement.getRegistryName()}",
+					<@makeBiomeSelector block.restrictionBiomes/>,
+					GenerationStep.Decoration.UNDERGROUND_ORES
+				);
+			</#if>
+		</#list>
+
+		<#-- 4. Alle Pflanzen mit Weltgenerierung -->
+		<#list w.getElementsOfType("plant") as plantElement>
+			<#assign plant = plantElement.getGeneratableElement()>
+			<#if (plant.generateFeature!false) || (plant.hasGenerationConditions?? && plant.hasGenerationConditions())>
+				addToBiomes(
+					"${plantElement.getRegistryName()}",
+					<@makeBiomeSelector plant.restrictionBiomes/>,
+					GenerationStep.Decoration.VEGETAL_DECORATION
+				);
+			</#if>
+		</#list>
 	}
 
 	private static void addToBiomes(String registryname, Predicate<BiomeSelectionContext> biomes, GenerationStep.Decoration stage) {
@@ -80,4 +93,5 @@ public class ${JavaModName}Features {
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(${JavaModName}.MODID, registryname), codec);
 	}
 }
+</@javacompress>
 <#-- @formatter:on -->

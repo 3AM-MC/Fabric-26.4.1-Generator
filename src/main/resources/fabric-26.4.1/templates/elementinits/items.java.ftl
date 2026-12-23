@@ -76,12 +76,14 @@ public class ${JavaModName}Items {
 			<#elseif item.getModElement().getTypeString() == "livingentity">
 				${item.getModElement().getRegistryNameUpper()}_SPAWN_EGG =
 					register("${item.getModElement().getRegistryName()}_spawn_egg",
-						properties -> new SpawnEggItem(properties.spawnEgg(${JavaModName}Entities.${item.getModElement().getRegistryNameUpper()})));
+						properties -> new SpawnEggItem(properties.spawns(${JavaModName}Entities.${item.getModElement().getRegistryNameUpper()})));
 			<#elseif item.getModElement().getTypeString() == "specialentity">
 				${item.getModElement().getRegistryNameUpper()} =
 					register("${item.getModElement().getRegistryName()}",
-						properties -> new BoatItem(${JavaModName}Entities.${item.getModElement().getRegistryNameUpper()},
-						properties.stacksTo(1).dispensed(DispenseBehaviorIds.BOAT)<#if item.rarity != "COMMON">.rarity(Rarity.${item.rarity})</#if>));
+						properties -> new BoatItem(properties
+						.stacksTo(1)
+						.spawns(${JavaModName}Entities.${item.getModElement().getRegistryNameUpper()})
+						.dispensed(DispenseBehaviorIds.BOAT)<#if item.rarity != "COMMON">.rarity(Rarity.${item.rarity})</#if>));
 			<#elseif item.getModElement().getTypeString() == "dimension" && item.hasIgniter()>
 				${item.getModElement().getRegistryNameUpper()} =
 					register("${item.getModElement().getRegistryName()}", ${item.getModElement().getName()}Item::new);
