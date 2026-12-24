@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.3-1.0.13.1697-beta
+
+### Fixes
+
+Fixed 1 bug(s).
+
+- Supported MCreator versions 2026003.
+
 ## 2026.3-1.0.12.1693-beta
 
 ### Fixes
