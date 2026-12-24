@@ -214,6 +214,27 @@ public class ${name}Screen extends AbstractContainerScreen<${name}Menu> implemen
 
 		return super.keyPressed(event);
 	}
+			@Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		<#list buttons as component>
+		if (${component.getName()}.mouseClicked(event, doubleClick)) { this.setFocused(${component.getName()}); return true; }
+		</#list>
+		<#list imageButtons as component>
+		if (${component.getName()}.mouseClicked(event, doubleClick)) { this.setFocused(${component.getName()}); return true; }
+		</#list>
+		<#list textFields as component>
+		if (${component.getName()}.mouseClicked(event, doubleClick)) { this.setFocused(${component.getName()}); return true; }
+		</#list>
+		<#list checkboxes as component>
+		if (${component.getName()}.mouseClicked(event, doubleClick)) { this.setFocused(${component.getName()}); return true; }
+		</#list>
+		<#list sliders as component>
+		if (${component.getName()}.mouseClicked(event, doubleClick)) { this.setFocused(${component.getName()}); if (event.button() == 0) this.setDragging(true); return true; }
+		</#list>
+		return super.mouseClicked(event, doubleClick);
+	}
+
+
+
 
 	<#if textFields?has_content>
 	@Override public void resize(int width, int height) {

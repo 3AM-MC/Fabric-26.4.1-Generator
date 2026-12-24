@@ -39,7 +39,7 @@ public record StructureFeature(Identifier structure, boolean randomRotation, boo
 		Mirror mirror = this.randomMirror ? Mirror.values()[random.nextInt(2)] : Mirror.NONE;
 		// Load the structure template
 		StructureTemplateManager structureManager = worldGenLevel.getLevel().getServer().getStructureTemplateManager();
-		StructureTemplate template = structureManager.getOrCreate(this.structure);
+		StructureTemplate template = structureManager.getOrEmpty(this.structure);
 		StructurePlaceSettings placeSettings = new StructurePlaceSettings().setRotation(rotation).setMirror(mirror).setRandom(random).setIgnoreEntities(false)
 				.addProcessor(new BlockIgnoreProcessor(this.ignoredBlocks.stream().map(Holder::value).toList()));
 		BlockPos placePos = origin.offset(StructureTemplate.calculateRelativePosition(placeSettings, new BlockPos(this.offset.getX(), this.offset.getY(), this.offset.getZ())));
