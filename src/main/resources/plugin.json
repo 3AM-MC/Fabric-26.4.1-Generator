@@ -1,7 +1,7 @@
 {
   "id": "generator-fabric-${mcVersion}",
   "weight": 0,
-  "supportedversions": [${supportedVersion}, 202600399999],
+  "supportedversions": [2026003],
   "dependencies": ["generator-26.3.x"],
   "info": {
     "name": "Minecraft Fabric ${mcVersion} Generator",

@@ -17,7 +17,7 @@ keep coming from a single maintained source.
 
 | Component | Version |
 | --- | --- |
-| MCreator | 2026.3, build 49611 (`supportedversions` 202600349611 – 202600399999) |
+| MCreator | 2026.3, build 49611 (`supportedversions` 2026003) |
 | Minecraft | 26.4.1 (world version 5141, data pack format 129, resource pack format 104) |
 | Fabric Loader | 0.20.1 |
 | Fabric API | 0.169.5+26.4.1 |
