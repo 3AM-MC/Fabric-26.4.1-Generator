@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.3-1.0.15.1761-beta
+
+### Fixes
+
+Fixed 4 bug(s).
+
+- World generation failed or custom features, ore blocks, and plants did not generate in their configured biomes.
+- Workspaces using custom spawn eggs or custom boats failed to compile with Minecraft 26.4.1.
+- Workspaces using the Place schematic procedure or NBT structure features failed to compile with Minecraft 26.4.1.
+- Buttons and other custom GUI controls did not respond to mouse clicks in generated screens.
+
 ## 2026.3-1.0.14.1751-beta
 
 ### Changes
