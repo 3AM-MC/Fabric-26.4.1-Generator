@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.3-1.0.14.1751-beta
+
+### Changes
+
+- The plugin is now licensed under the 3AML 1.0 Universal License, and template files that this project modified or created no longer carry GNU General Public License notices.
+
 ## 2026.3-1.0.13.1697-beta
 
 ### Fixes
