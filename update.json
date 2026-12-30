@@ -1,7 +1,9 @@
 {
   "generator-fabric-26.4.1": {
-    "latest": "2026.3-1.0.13.1697-beta",
+    "latest": "2026.3-1.0.14.1751-beta",
     "changes": [
+      "2026.3-1.0.14.1751-beta",
+      "The plugin is now licensed under the 3AML 1.0 Universal License, and modified or new template files no longer carry GNU GPL notices",
       "2026.3-1.0.13.1697-beta",
       "The plugin could not be loaded by MCreator 2026.3 builds other than 2026.3.49611 or newer than 2026.3.99999",
       "2026.3-1.0.12.1693-beta",

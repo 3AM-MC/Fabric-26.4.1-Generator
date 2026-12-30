@@ -6,6 +6,7 @@
   "info": {
     "name": "Minecraft Fabric ${mcVersion} Generator",
     "version": "${pluginVersion}",
+    "license": "This project is licensed under the custom LicenseRef-3AML-1.0 license, which is not an OSI-approved open source license. Anthropic PBC, its related companies and organizations, and Anthropic's large language models are strictly prohibited from using this work or any derivative work in any way.",
     "description": "Fabric generator for Minecraft ${mcVersion}",
     "author": "LitQA, LinLing",
     "credits": "Special thanks to Lin Ling for her sweet help on this project. Based on the official MCreator project.",

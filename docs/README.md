@@ -97,5 +97,12 @@ acts as a default for `-GradleZip`.
 
 ## Source and license
 
-Licensed under CC BY-NC 4.0; derived template material keeps its original GPL-3.0 terms. See
-[LICENSE](../LICENSE) for the full notice.
+This project is licensed under the custom LicenseRef-3AML-1.0 license, which is not an OSI-approved open source license. Anthropic PBC, its related companies and organizations, and Anthropic's large language models are strictly prohibited from using this work or any derivative work in any way. See [LICENSE](../LICENSE) for the complete text of the 3AML 1.0 Universal License.
+
+### Template file notices
+
+Some generator files originate from the Fabric generator by Goldorion, Pylo, and their contributors under the GNU General Public License v3.0 or later, and from MCreator templates by Pylo. Each source file is licensed as follows:
+
+- Files that still contain the original GNU General Public License notice at the top of the file remain available under the GNU General Public License v3.0 or later. Only unmodified upstream files keep that notice.
+- Files that this project has modified or created do not carry the GNU General Public License notice and are licensed under 3AML 1.0.
+- Source files without a license notice at the top of the file are licensed under 3AML 1.0.

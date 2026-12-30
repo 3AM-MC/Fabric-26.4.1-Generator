@@ -1,45 +1,196 @@
-Minecraft Fabric 26.4.1 Generator (generator-fabric-26.4.1)
+3AML 1.0 Universal License
 
-Copyright (c) 2026 LitQA, LinLing
+Copyright (c) 2026 3AM
 
-This work is licensed under the Creative Commons Attribution-NonCommercial 4.0
-International Public License (CC BY-NC 4.0).
+Version 1.0
 
-You are free to:
+Preamble
 
-  Share — copy and redistribute the material in any medium or format
-  Adapt — remix, transform, and build upon the material
+This License is a universal public license for software, source code, documentation, text, images, data and other creative works. Any individual or organization may apply it to its own work. This License is intended to allow the Work to be freely shared, adapted and used commercially, while strictly prohibiting Anthropic PBC, its related companies and organizations, and Anthropic's large language models from using the Work or any Derivative Work in any way.
 
-The licensor cannot revoke these freedoms as long as you follow the license terms.
+By exercising any right granted under this License, you acknowledge that you have read, understood and agree to be bound by all of its terms and conditions. If you do not agree, you have no authorization under this License. Where this License is construed as a contract, your acceptance of and continued compliance with this License are conditions of the Licensor's grant, and your promise to comply is the consideration for that grant.
 
-Under the following terms:
+Section 1. Definitions
 
-  Attribution — You must give appropriate credit, provide a link to the license, and
-  indicate if changes were made. You may do so in any reasonable manner, but not in
-  any way that suggests the licensor endorses you or your use.
+1.1 "License" means the 3AML 1.0 Universal License.
 
-  NonCommercial — You may not use the material for commercial purposes.
+1.2 "Work" means all content made available by the Licensor under this License, including source code, object code, documentation, text, images, data and other creative works, in any medium or format, whether in whole or in part, in original or modified form.
 
-  No additional restrictions — You may not apply legal terms or technological
-  measures that legally restrict others from doing anything the license permits.
+1.3 "Licensor" means the copyright holder that grants rights under this License, or a person authorized by that holder to grant them. "Author" means the creator identified as such in the Work; if no creator is identified, it means the Licensor.
 
-No warranties are given. The license may not give you all of the permissions
-necessary for your intended use. Other rights such as publicity, privacy, or moral
-rights may limit how you use the material.
+1.4 "You" means any individual or organization, other than an Anthropic-Related Organization, that exercises the Licensed Rights under this License. "Your" has a corresponding meaning.
 
-The complete legal text of CC BY-NC 4.0 is available at:
-https://creativecommons.org/licenses/by-nc/4.0/legalcode
+1.5 "Copyright and Similar Rights" means copyright and other rights closely related to copyright, including performers' rights, phonogram producers' rights, broadcasters' rights, distribution rights and Sui Generis Database Rights, regardless of how they are named or categorized.
 
-Derivative material
--------------------
+1.6 "Licensed Rights" means all Copyright and Similar Rights that the Licensor has authority to license and that are granted to you under this License with respect to your Use of the Work.
 
-Generator templates, model element definitions and procedure blocks in this plugin
-are derived from the community Fabric-Generator-MCreator project by Goldorion,
-NerdyPuzzle and Spectrall, which is distributed under the GNU General Public License
-v3.0, and from the MCreator generator plugin interface by Pylo. Those derived
-portions remain subject to their original licenses, including GPL-3.0; the full text
-of GPL-3.0 is available at https://www.gnu.org/licenses/gpl-3.0.txt. The CC BY-NC 4.0
-notice above applies to the original work contributed by this project's authors.
+1.7 "Share" means to provide the Work, in whole or in part, to any individual or organization other than you, in any medium or format, or to make it available by reproduction, distribution, public performance, public display, broadcast, communication through information networks or any other means, whether or not the provision is public. Providing the Work within the same legal entity as you does not constitute Sharing.
 
-Fabric, Minecraft and MCreator are trademarks of their respective owners. This
-project is not affiliated with or endorsed by them.
+1.8 "Derivative Work" means a work based on the Work, in whole or in part, created by modification, translation, adaptation, remixing, rewriting or other alteration, and any other result that constitutes a derivative work based on the Work under applicable law. Merely combining or compiling the unmodified Work with other materials does not by itself constitute a Derivative Work; however, if the combined or compiled whole constitutes a derivative work based on the Work under applicable law, that result is governed by this definition.
+
+1.9 "Technical Modification" means a modification to the Work necessary to exercise the Licensed Rights in a different medium, format, device or technical environment, including format conversion, compression, encoding and interface adaptation, and a modification necessary to circumvent Effective Technological Measures for the lawful exercise of the Licensed Rights. A Technical Modification does not by itself constitute a Derivative Work, but it may not be used to circumvent any provision of this License, in particular Section 4.
+
+1.10 "Effective Technological Measures" means technologies, devices or components that may not lawfully be circumvented without proper authority under applicable law.
+
+1.11 "Sui Generis Database Rights" means rights resulting from Directive 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal protection of databases, as amended or succeeded by a subsequent directive, and rights substantially equivalent thereto anywhere in the world.
+
+1.12 "Anthropic-Related Organization" means Anthropic PBC and any organization that directly or indirectly controls Anthropic PBC, is controlled by Anthropic PBC, or is under common control with Anthropic PBC. For purposes of this definition, "control" means directly or indirectly owning more than fifty percent (50%) of the voting rights or equity interests in an organization, or having the power to appoint or remove a majority of its management, direct its business policies or otherwise substantially determine its acts. The directors, officers, employees, agents, contractors and other persons acting in such capacity for an Anthropic-Related Organization are subject to Section 4, and their acts in that capacity are attributed to that organization.
+
+1.13 "Anthropic Model" means any artificial intelligence model, including any large language model, developed, trained, owned, operated, offered or controlled by Anthropic PBC or any Anthropic-Related Organization, including the Claude series and any successor or variant thereof, and any model directly distilled from, fine-tuned on, converted from or otherwise derived from the outputs, weights or parameters of any of the foregoing models, whether provided or accessed through an API, website, SDK, plugin, proxy or any other means.
+
+1.14 "Use" means to run, reproduce, store, download, display, modify, train, pre-train, fine-tune, distill, evaluate, perform inference with, generate with, use in retrieval-augmented generation, vectorize, embed, integrate, sublicense or otherwise exploit the Work, in whole or in part, whether directly or indirectly through a third party.
+
+1.15 "Commercial Use" means use for profit or for economic advantage. This License permits Commercial Use and imposes no non-commercial restriction.
+
+1.16 "including" means "including without limitation". Headings are for convenience only and do not affect the interpretation of this License.
+
+Section 2. Grant and Scope
+
+2.1 Grant. Subject to your compliance with all terms of this License, the Licensor grants you a worldwide, royalty-free, non-exclusive, non-sublicensable license to exercise the Licensed Rights:
+(a) to reproduce and Share the Work, in whole or in part, including for Commercial Use;
+(b) to modify, adapt and remix the Work, and to create, reproduce and Share Derivative Works, including for Commercial Use.
+The license granted in this Section is irrevocable except for termination under Section 6.
+
+2.2 Commercial Use. You may charge fees or obtain commercial benefits in connection with the Work, any Derivative Work or goods and services you provide, provided you comply with this License, in particular Sections 3 and 5. Fees you charge do not constitute royalties to the Licensor.
+
+2.3 Exceptions and Limitations. This License does not reduce or restrict any exception or limitation to copyright available to you under applicable law, including fair use, fair dealing or other exceptions. To that extent, this License does not apply. This Section grants no rights to any Anthropic-Related Organization, and Sections 4 and 5 remain in effect to the maximum extent permitted by applicable law.
+
+2.4 Term. The license granted to you takes effect upon your acceptance of this License and remains in effect for the term of the Copyright and Similar Rights, except for termination under Section 6.
+
+2.5 Media, Formats and Technical Modifications. The Licensor authorizes you to exercise the Licensed Rights in any medium and format, whether now known or later created, and permits Technical Modifications necessary for that purpose. To the extent necessary, the Licensor waives, or agrees not to assert, any right to prohibit such Technical Modifications, including any right to prohibit circumvention of Effective Technological Measures for the lawful exercise of the Licensed Rights. A Technical Modification does not produce a Derivative Work, but you must still comply with Sections 3 and 4.
+
+2.6 Downstream Recipients. Except for an Anthropic-Related Organization, each recipient of the Work or a Derivative Work automatically receives a direct license from the Licensor under this License. You may not impede a recipient's acceptance or exercise of that license in any way.
+
+2.7 No Additional Restrictions on Downstream Recipients. Except for additional terms permitted for a Derivative Work by Section 5.2(b), you may not impose additional or different terms or conditions on the Work, or apply Effective Technological Measures that restrict any recipient's exercise of the Licensed Rights.
+
+2.8 No Endorsement. This License does not permit you to assert or imply that you, your Use or your modifications are connected with, sponsored, endorsed or granted official status by the Licensor or any person designated to receive attribution.
+
+2.9 Other Rights.
+(a) Moral rights, including the right of integrity, are not licensed under this License; rights of publicity, privacy and other similar personality rights are likewise not licensed. To the extent necessary, the Licensor waives, or agrees not to assert, the rights described in this paragraph that it holds, solely to enable your exercise of the Licensed Rights, and not otherwise.
+(b) Patent rights and trademark rights are not licensed under this License.
+(c) To the extent possible, the Licensor waives any right to collect royalties from you for the exercise of the Licensed Rights, whether directly or through a collecting society under any voluntary, waivable statutory or compulsory licensing scheme. In all other cases, the Licensor expressly reserves the right to collect such royalties.
+
+2.10 Reservation of Rights. This License grants only the rights expressly granted herein. All rights not granted are reserved by the Licensor.
+
+Section 3. General Conditions
+
+3.1 Attribution. When you Share the Work, including in modified form, you must:
+(a) retain the following information if the Licensor supplies it with the Work:
+(i) the name or other identification of the Author and of any other person designated to receive attribution; if the Author uses a pseudonym and the Licensor supplies it, retain that pseudonym;
+(ii) the copyright notice;
+(iii) a notice referring to this License;
+(iv) a notice referring to the disclaimer of warranties;
+(v) to the extent reasonably practicable, a URI or hyperlink to the Work;
+(b) indicate whether you modified the Work and retain any notice of previous modifications;
+(c) indicate that the Work, including in modified form, is licensed under this License and include the text of this License or a URI or hyperlink to its full text; if you Share a Derivative Work, also identify the license that applies to the Derivative Work as a whole under Section 5.1.
+
+3.2 Manner of Attribution. You may satisfy Section 3.1 in any reasonable manner based on the medium, means and context in which you Share the Work. For example, providing a URI or hyperlink to a resource containing the required information is reasonable compliance. Recommended attribution formats are set out in Appendix A.
+
+3.3 No Misrepresentation of Attribution. You may not remove, alter, conceal or otherwise misrepresent the Author's attribution, copyright notice or notice of this License, or suggest that any Author or the Licensor endorses your modifications or Use, unless that person expressly agrees.
+
+3.4 Removal of Information on Request. At the Licensor's request, you must remove, to the extent reasonably practicable, any attribution, notice or other information concerning the Licensor that you retained under Section 3.1.
+
+3.5 Database Rights. To the extent the Licensed Rights include Sui Generis Database Rights applicable to your Use of the Work:
+(a) for the avoidance of doubt, Section 2.1 grants you the right to extract, reuse, reproduce and Share all or a substantial portion of the contents of the database for Commercial Use;
+(b) if you include all or a substantial portion of the contents of the database in a database in which you hold Sui Generis Database Rights, that database (but not its individual contents) is deemed a Derivative Work for purposes of this License;
+(c) if you Share all or a substantial portion of the contents of the database, you must comply with Section 3.1.
+This Section supplements, and does not replace, your obligations under other provisions of this License.
+
+Section 4. Prohibitions Concerning Anthropic
+
+4.1 Prohibition on Use by Anthropic-Related Organizations. This License grants no rights to any Anthropic-Related Organization. No Anthropic-Related Organization may Use the Work, in whole or in part, for any purpose or in any manner, whether directly or through its directors, officers, employees, agents, contractors or other third parties acting on its behalf, assisting it, acting as its agent or receiving a sub-delegation from it. You may not permit, assist or arrange for any Anthropic-Related Organization to Use the Work.
+
+4.2 Prohibition on Use by Anthropic Models. No Anthropic Model may Use the Work, and this License authorizes no Use of the Work by or for an Anthropic Model. You may not:
+(a) provide the Work, in whole or in part, to an Anthropic Model for training, pre-training, fine-tuning, distillation, evaluation, inference, generation, retrieval-augmented generation, vectorization, embedding or any other processing;
+(b) instruct, induce or otherwise cause an Anthropic Model to output, reproduce or rewrite the content of the Work, or cause the output of an Anthropic Model to include the content of the Work;
+(c) use an Anthropic Model to generate, modify, translate or remix the Work or otherwise prepare a Derivative Work based on the Work.
+The content of the Work includes source code, object code, documentation, text, comments, data and every other component.
+
+4.3 No Assistance or Circumvention. You may not assist, encourage or permit any other person to violate Section 4.1 or 4.2, or circumvent those prohibitions by splitting steps, converting formats, transferring through a third party, acting as an agent or proxy, sub-delegating or by any other means.
+
+4.4 Derivative Works. The prohibitions in Sections 4.1 and 4.2 apply to any Derivative Work and continue to apply to every subsequent Derivative Work. Merely running or using the unmodified Work does not create a Derivative Work but remains subject to this Section.
+
+4.5 Relationship with Other Provisions. To the maximum extent permitted by applicable law, this Section is a fundamental condition of the Licensor's grant. No Anthropic-Related Organization acquires any rights under any other provision of this License, and no exception, limitation, rule on Technical Modifications or other provision of this License may be interpreted to permit any Use prohibited by this Section.
+
+Section 5. Licensing of Derivative Works
+
+5.1 Strict Inheritance. When you Share a Derivative Work based on the Work, you must license the entire Derivative Work, including your modifications and other contributions, under 3AML 1.0 or a license at least as strict as 3AML 1.0.
+
+5.2 Definition of "At Least as Strict as 3AML 1.0". For purposes of this License, a license is at least as strict as 3AML 1.0 if it satisfies all of the following conditions:
+(a) it includes all terms of Sections 1 through 8 of this License and their substantive content, including definitions, grants, general conditions, the prohibitions concerning Anthropic, licensing of Derivative Works, termination, disclaimers and limitation of liability, and rules of interpretation, without deleting, modifying, relaxing, waiving or otherwise weakening any of those terms;
+(b) without conflicting with the foregoing terms, it adds further restrictions, obligations or conditions; and
+(c) it does not, by combining, incorporating or referencing other terms or any other license, relax, exclude or render inapplicable any term of this License.
+
+5.3 No Less Strict Licenses. You may not replace 3AML 1.0 with a less strict license, or make a Derivative Work available under a less strict license through dual licensing, an additional license, an added option, sublicensing or any other arrangement. Without limiting the foregoing, MIT, Apache-2.0, GPL and Creative Commons licenses do not meet the requirement of being at least as strict as 3AML 1.0 unless they fully include all terms of this License and satisfy Section 5.2. If a Derivative Work incorporates other works, those other works may remain under their original licenses to the extent those licenses do not conflict with this License; the Derivative Work as a whole must still be licensed in accordance with Sections 5.1 and 5.2.
+
+5.4 Downstream Recipients. The license you apply to a Derivative Work may not exclude or restrict a recipient's rights in the unmodified Work under this License, and may not prevent a recipient from complying with this License.
+
+5.5 Acts That Do Not Produce a Derivative Work. Merely running or using the unmodified Work, and Technical Modifications permitted by Section 2.5, do not produce a Derivative Work and do not trigger the licensing obligation in Section 5.1. You must nevertheless comply with Sections 3 and 4.
+
+5.6 Combination with Other Works. Merely combining or compiling the Work with other materials does not by itself produce a Derivative Work. If the combined or compiled whole constitutes a derivative work based on the Work under applicable law, this Section applies to that whole.
+
+Section 6. Term and Termination
+
+6.1 Term and Automatic Termination. This License remains in effect for the term of the Copyright and Similar Rights. Your authorization under this License terminates automatically if you fail to comply with any term of this License.
+
+6.2 Consequences of Violating Section 4. If you violate any provision of Section 4, your authorization under this License terminates immediately and automatically, and the automatic reinstatement in Section 6.3 does not apply. Authorization may be restored only by the Licensor's express written reinstatement. You must immediately stop Using the Work and any Derivative Work, destroy or delete all copies of the Work in your possession or control, and stop Sharing the Work or any Derivative Work. Copies that must be retained by law are excepted, provided they are not used or Shared further.
+
+6.3 Reinstatement for Other Violations. If you violate any other term of this License, your authorization terminates automatically. If you fully cure the violation within thirty (30) days after the earlier of (i) the date on which you knew or ought to have known of the violation and (ii) the date on which you received written notice of the violation from the Licensor, your authorization is automatically reinstated as of the date of cure. The Licensor may also expressly reinstate your authorization in writing at any time. This Section does not affect the Licensor's right to seek legal remedies for conduct during the violation.
+
+6.4 Separate Terms or Cessation of Availability. The Licensor may make the Work available under different terms or conditions, or stop making it available, at any time. Doing so does not terminate any license already granted under this License.
+
+6.5 Effect of Termination. After termination of your authorization, you may no longer exercise any Licensed Rights, except as reinstated under Section 6.2 or 6.3. Termination of your authorization does not affect the authorization of any other recipient who complies with this License.
+
+6.6 Survival. Sections 1, 4, 5, 6, 7 and 8 survive termination of your authorization. Section 3.1 continues to apply to copies Shared before termination. Termination does not affect rights or claims for relief that accrued before termination.
+
+Section 7. Disclaimer of Warranties and Limitation of Liability
+
+7.1 Unless the Licensor expressly agrees otherwise in writing, and to the maximum extent permitted by applicable law, the Work is provided "as is" and "as available". The Licensor makes no representation or warranty of any kind, express, implied, statutory or otherwise, concerning the Work, including warranties of title, non-infringement, merchantability, fitness for a particular purpose, absence of latent or other defects, accuracy, or the presence or absence of errors, whether known or discoverable. To the extent applicable law does not permit such disclaimer in whole or in part, this disclaimer does not apply to you to that extent.
+
+7.2 To the maximum extent permitted by applicable law, the Licensor shall not be liable to you for any loss or damage arising out of this License or your Use of the Work, under any legal theory, whether in contract, tort, negligence or otherwise, and whether direct, special, indirect, incidental, consequential, punitive, exemplary or of any other kind, even if the Licensor has been advised of the possibility of such loss or damage. To the extent applicable law does not permit such limitation in whole or in part, this limitation does not apply to you to that extent.
+
+7.3 Sections 7.1 and 7.2 shall be interpreted, to the extent permitted by applicable law, so as to disclaim liability as broadly as possible and to give the fullest possible effect to a complete disclaimer of liability.
+
+Section 8. Other Terms
+
+8.1 Licensor Not Bound by Additional Terms. Unless the Licensor expressly agrees in writing, the Licensor is not bound by any additional or different terms proposed by you.
+
+8.2 Separate Agreements. Any separate arrangement or agreement concerning the Work outside this License is independent of this License, does not modify this License, and does not affect the rights of any third party under this License.
+
+8.3 Severability. If any provision of this License is held invalid, unlawful or unenforceable by a competent authority, that provision does not apply only to the extent of such invalidity, unlawfulness or unenforceability, and the remaining provisions remain in full force and effect. To the extent possible, that provision shall be interpreted so as to give effect to its original purpose most closely while remaining enforceable.
+
+8.4 No Waiver. A failure or delay by the Licensor in exercising any right does not waive that right. Unless the Licensor expressly agrees in writing, no waiver of any provision and no consent to any non-compliance is effective.
+
+8.5 Entire Agreement. This License constitutes the entire agreement between the Licensor and you regarding the licensing of the Work and supersedes any prior oral or written understanding on that subject. This Section does not affect separate agreements permitted by Section 8.2.
+
+8.6 Versions. This text is version 3AML 1.0. A work may declare at the time of release that another version of 3AML applies; if no such declaration is made, the version stated in the license text accompanying the Work applies. A new version takes effect upon its release and does not retroactively alter licenses already granted under a prior version.
+
+8.7 Language. This License is issued in Chinese and English. The two language versions are equally authentic; in case of inconsistency, the Chinese version prevails.
+
+8.8 Rules of Interpretation. Terms not defined in this License shall be interpreted according to applicable law and their ordinary meaning in context. No interpretation of this License may be made for the purpose of weakening the prohibitions in Section 4.
+
+
+Appendix A. Attribution Formats (Recommended)
+
+A.1 Source File Header
+
+// <work name> <version>
+// Copyright (c) <year> <copyright holder>
+// Licensed under 3AML 1.0. See LICENSE.
+// Source: <repository or release page URL>
+
+A.2 Work Description or Release Page
+
+Work: <work name> <version>
+Original author: <author>
+Source: <repository or release page URL>
+License: 3AML 1.0 (with LICENSE)
+Modifications: None; or Yes, <one sentence describing what changed>
+
+A.3 Notes
+
+The // above is only an example of a comment marker and should be adapted to the single-line or block comment syntax of the language used. A machine-readable SPDX identifier line may also be added to the source code:
+
+SPDX-License-Identifier: LicenseRef-3AML-1.0
+
+That identifier does not replace the full text of this License. A Derivative Work must retain the original Author's attribution; it may additionally name the derivative author and describe the modifications.
