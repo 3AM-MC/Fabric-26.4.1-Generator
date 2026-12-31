@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.3-1.0.16.1769-beta
+
+### Changes
+
+- Fabric API for generated workspaces was upgraded to 0.170.1+26.4.1.
+
+### Fixes
+
+Fixed 2 bug(s).
+
+- Workspaces using custom boats or rafts failed to compile with Minecraft 26.4.1.
+- Custom boat, raft, and projectile renderers were not registered in projects without living entities.
+
 ## 2026.3-1.0.15.1761-beta
 
 ### Fixes
