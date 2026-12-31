@@ -20,7 +20,7 @@ keep coming from a single maintained source.
 | MCreator | 2026.3, build 49611 (`supportedversions` 2026003) |
 | Minecraft | 26.4.1 (world version 5141, data pack format 129, resource pack format 104) |
 | Fabric Loader | 0.20.1 |
-| Fabric API | 0.169.5+26.4.1 |
+| Fabric API | 0.170.1+26.4.1 |
 | Fabric Loom | 1.20-SNAPSHOT |
 | Gradle (generated workspaces) | 9.9.3 |
 | Java | 25 |

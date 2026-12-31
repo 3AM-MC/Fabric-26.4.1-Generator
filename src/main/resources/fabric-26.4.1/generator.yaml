@@ -1,7 +1,7 @@
 name: Fabric for @minecraft (@buildfileversion)
 status: experimental
-buildfileversion: 0.169.5
-subversion: 5
+buildfileversion: 0.170.1
+subversion: 6
 
 import:
   - datapack-26.3.x

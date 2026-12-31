@@ -33,7 +33,7 @@ package ${package};
 		<#if types.items?filter(e -> e.getModels()?filter(a -> a.hasCustomJAVAModel())?has_content || e.hasCustomJAVAModel())?size != 0>${JavaModName}ItemRenderers.clientLoad();</#if>
 		<#if types.items?filter(e -> e.getModels()?has_content)?size != 0>LegacyOverrideSelectItemModel.clientLoad();</#if>
 		<#if types.items?filter(e -> e.customProperties?has_content)?size != 0>${JavaModName}ItemProperties.clientLoad();</#if>
-		<#if types.livingentities?has_content>${JavaModName}EntityRenderers.clientLoad();</#if>
+		<#if types.base_entities?has_content>${JavaModName}EntityRenderers.clientLoad();</#if>
 		<#if types.particles?has_content>${JavaModName}Particles.clientLoad();</#if>
 		<#if types.fluids?has_content>${JavaModName}Fluids.clientLoad();</#if>
 		<#if types.guis?has_content>
